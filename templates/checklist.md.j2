@@ -1,0 +1,13 @@
+# Monday device-isolation checklist
+
+Run once per week for every storefront. Full guide: {{ duoplus_guide_url }}
+
+1. One profile per store - never two shops on the same cloud phone.
+2. Exit IP matches the store's market - one dedicated proxy per instance.
+3. Time zone and language stay stable for the whole week.
+4. First session of a new device is slow: browse, save, then list.
+5. Write the ledger: store, device id, exit IP, time zone, first-session minutes.
+
+Ledger file: `{{ duoplus_ledger_dir }}/week-ledger.csv`
+
+More notes: {{ duoplus_guide_url }} and {{ duoplus_hardware_url }}

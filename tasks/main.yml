@@ -1,0 +1,28 @@
+---
+- name: Create the device-isolation ledger directory
+  ansible.builtin.file:
+    path: "{{ duoplus_ledger_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write the Monday isolation checklist
+  ansible.builtin.template:
+    src: checklist.md.j2
+    dest: "{{ duoplus_ledger_dir }}/checklist.md"
+    mode: "0644"
+
+- name: Show where the seller guide lives
+  ansible.builtin.debug:
+    msg:
+      - "Seller starter guide: {{ duoplus_guide_url }}"
+      - "Hardware and private deployment notes: {{ duoplus_hardware_url }}"
+
+- name: Write the weekly ledger skeleton
+  ansible.builtin.copy:
+    dest: "{{ duoplus_ledger_dir }}/week-ledger.csv"
+    mode: "0644"
+    force: false
+    content: |
+      store_id,cloud_phone_id,exit_ip,time_zone,first_session_minutes,notes
+      {% for i in range(1, duoplus_store_count | int + 1) %}{{ i }},,,[TODO],[TODO],
+      {% endfor %}

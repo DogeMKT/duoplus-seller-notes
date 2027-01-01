@@ -1,0 +1,5 @@
+---
+duoplus_guide_url: "https://www.duoplus.net/share/market"
+duoplus_ledger_dir: "{{ ansible_facts['env']['HOME'] | default('/tmp') }}/duoplus-ledger"
+duoplus_store_count: 6
+duoplus_hardware_url: "https://www.duoplus.io"

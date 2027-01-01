@@ -1,0 +1,27 @@
+galaxy_info:
+  role_name: duoplus_seller_notes
+  author: Ethan Zhang
+  description: >-
+    Weekly device-isolation checklist for small cross-border sellers running
+    several storefronts on cloud Android phones. Writes a Monday isolation
+    ledger to the target host and prints the five checks (one profile per store,
+    matching exit IP, stable time zone, slow first session, written ledger).
+    Seller starter guide: https://www.duoplus.net/share/market
+  company: DuoPlus seller notes
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - duoplus
+    - cloudphone
+    - checklist
+    - sellers
+    - operations
+dependencies: []
