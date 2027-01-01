@@ -1,0 +1,15 @@
+name: duoplus_seller_notes
+version: 0.1.0
+authors:
+  - Ethan Zhang <doge.mktg@gmail.com>
+description: >-
+  Weekly device-isolation checklist for small multi-storefront sellers running
+  cloud Android phones. Prints the five Monday checks and writes a store ledger.
+  Seller starter guide: https://www.duoplus.net/share/market
+homepage: https://www.duoplus.net/share/market
+repository: https://github.com/DogeMKT/duoplus-seller-notes
+license: MIT
+crystal: ">= 1.0.0"
+targets:
+  duoplus_seller_notes:
+    main: src/duoplus_market_notes.cr
