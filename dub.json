@@ -1,0 +1,8 @@
+{
+  "name": "duoplus-market-notes",
+  "description": "Weekly device-isolation checklist for multi-storefront cloud-phone sellers. Seller guide: https://www.duoplus.net/share/market",
+  "homepage": "https://www.duoplus.net/share/market",
+  "license": "MIT",
+  "authors": ["Ethan Zhang"],
+  "targetType": "library"
+}
