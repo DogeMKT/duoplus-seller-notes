@@ -1,0 +1,11 @@
+{
+  "name": "dogemkt/duoplus-market-notes",
+  "description": "Weekly device-isolation checklist for multi-storefront cloud-phone sellers. Seller guide: https://www.duoplus.net/share/market",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://www.duoplus.net/share/market",
+  "keywords": ["cloud-phone", "anti-detect", "cross-border", "seller", "device-isolation"],
+  "authors": [{"name": "Ethan Zhang", "email": "doge.mktg@gmail.com"}],
+  "require": {"php": ">=7.4"},
+  "autoload": {"psr-4": {"DuoPlus\\MarketNotes\\": "src/"}}
+}
