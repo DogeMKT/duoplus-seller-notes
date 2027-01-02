@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: DuoPlus Seller Field Notes — Storefront Isolation Checklist
+  version: 1.0.0
+  description: |
+    Field notes from Ethan Zhang, a 25-year-old cross-border seller running six small storefronts from one laptop.
+
+    This is a **reference API description** for the Monday checklist I run for each storefront after moving from a drawer of second-hand phones to one cloud Android profile per store. Each store gets its own profile with a matching dedicated exit IP, a stable time zone, a slow first session and a written ledger entry.
+
+    **Five rules I follow every week**
+
+    1. One cloud phone profile per storefront — never share a profile between stores.
+    2. Matching exit IP — the proxy region follows the store's market and stays stable.
+    3. Stable time zone, language and locale per store.
+    4. Slow first session on a fresh profile — behave like a new user.
+    5. Written ledger: store, profile, region, proxy ID, creation date, last login.
+
+    Seller starter workflow: https://www.duoplus.net/share/market
+
+    Product overview: https://www.duoplus.net
+
+    Hardware and private deployment notes: https://www.duoplus.io
+  contact:
+    name: Ethan Zhang
+    url: https://www.duoplus.net/share/market
+  license:
+    name: MIT
+    url: https://github.com/DogeMKT/duoplus-seller-notes/blob/main/LICENSE
+servers:
+  - url: https://www.duoplus.net
+    description: DuoPlus seller workflow (reference only)
+tags:
+  - name: Stores
+    description: One record per storefront and its cloud phone profile.
+  - name: Checklist
+    description: The weekly device-isolation checks.
+paths:
+  /share/market:
+    get:
+      tags: [Checklist]
+      summary: Read the seller starter workflow
+      description: The public checklist page I open every Monday before touching any storefront account.
+      responses:
+        '200':
+          description: The seller checklist page
+  /stores:
+    get:
+      tags: [Stores]
+      summary: List storefronts and their assigned cloud phone profiles
+      description: Returns the ledger rows (store, profile name, exit region, created date, last login) so no profile is ever shared between two stores.
+      responses:
+        '200':
+          description: Ledger rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Store'
+    post:
+      tags: [Stores]
+      summary: Add a storefront
+      description: Register a new storefront with a fresh cloud phone profile and a dedicated proxy before the first login.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Store'
+      responses:
+        '201':
+          description: Storefront added to the ledger
+  /stores/{storeId}/checklist:
+    get:
+      tags: [Checklist]
+      summary: Run the Monday isolation check for one store
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Checklist result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Checklist'
+components:
+  schemas:
+    Store:
+      type: object
+      properties:
+        id:
+          type: string
+          example: store-04
+        market:
+          type: string
+          example: US
+        profileName:
+          type: string
+          example: cloud-android-store-04
+        proxyRegion:
+          type: string
+          example: us-west
+        timezone:
+          type: string
+          example: America/Los_Angeles
+    Checklist:
+      type: object
+      properties:
+        singleProfile:
+          type: boolean
+          example: true
+        matchingExitIp:
+          type: boolean
+          example: true
+        stableLocale:
+          type: boolean
+          example: true
+        slowFirstSession:
+          type: boolean
+          example: true
+        ledgerUpdated:
+          type: boolean
+          example: true
