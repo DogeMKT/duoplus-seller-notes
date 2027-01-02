@@ -1,0 +1,34 @@
+---
+title: "The five signals a platform reads"
+description: "Device model, build fingerprint, sensors and locale, network path, and behaviour — and how one clean profile per store answers each of them."
+---
+
+When a marketplace says "verify this new device", it is usually comparing a fresh login against a few fingerprints it already knows. From two years of reading my own prompts, five signals matter most.
+
+## 1. Hardware model and build fingerprint
+
+Model, build props, CPU/RAM, and identifiers such as IMEI or Android ID. Two stores that log in from the same handset look like one operator. A clean cloud profile carries its own hardware identity, and the one-click new-device reset regenerates it in seconds when a store changes market.
+
+## 2. Sensors, GPS and time zone
+
+Accelerometer readings, GPS coordinates, system clock and language. A US exit IP with a Shanghai time zone is a classic mismatch. Set time zone, locale and GPS to the store's market in the profile itself, not on the laptop.
+
+## 3. Network path
+
+The exit IP and its history. Use a stable residential IP per store from the matching region; avoid switching exits mid-week. A profile and its proxy belong together like a phone and its SIM.
+
+## 4. Behaviour at first login
+
+How fast a new account scrolls, taps and publishes. New users are slow. Spend the first session browsing the feed for ten minutes before touching seller tools, and skip mass actions on day one.
+
+## 5. The paper trail
+
+Your own records: which store uses which profile, proxy, region, creation date, last login. Mine is a seven-column table updated every Monday.
+
+## A note on "just checking"
+
+The fastest way to break isolation is a quick login from your main phone "to check something". That single session can link two stores forever.
+
+---
+
+The full Monday checklist and current plans live at [duoplus.net/share/market](https://www.duoplus.net/share/market). Hardware and private deployment: [duoplus.io](https://www.duoplus.io).

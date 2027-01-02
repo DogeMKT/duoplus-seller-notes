@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.page/schema.json",
+  "name": "DuoPlus Seller Field Notes",
+  "description": "Field notes for multi-storefront sellers: one cloud Android profile per store, stable exit IPs, and a 30-day log of what changed after moving off shared phones.",
+  "logo": {
+    "light": "https://resource-wangsu.helplook.net/docker_production/wkpufm/article/x1Aj2eij/692957b808238.png",
+    "dark": "https://resource-wangsu.helplook.net/docker_production/wkpufm/article/x1Aj2eij/692957b808238.png"
+  },
+  "favicon": "https://resource-wangsu.helplook.net/docker_production/wkpufm/article/x1Aj2eij/692957b808238.png",
+  "sidebar": [
+    {
+      "group": "Field Notes",
+      "pages": [
+        { "title": "Thirty days after leaving shared phones", "href": "/" },
+        { "title": "The five signals a platform reads", "href": "/signals" },
+        { "title": "Ledger template for six stores", "href": "/ledger" }
+      ]
+    }
+  ]
+}

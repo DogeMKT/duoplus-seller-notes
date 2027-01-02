@@ -1,0 +1,35 @@
+---
+title: "Ledger template for six stores"
+description: "The seven columns I update every Monday, and the rules I follow when something gets flagged."
+---
+
+A ledger is the least technical and most useful part of device isolation. Mine is a plain spreadsheet with seven columns:
+
+| Column | Example | Why |
+| --- | --- | --- |
+| Store | `shop.us.homegoods` | Which storefront the row belongs to |
+| Profile name | `us-home-01` | Exact profile inside the cloud phone list |
+| Proxy ID / region | `us-res-4 / US-East` | Which exit IP the profile uses |
+| Fingerprint date | `2026-11-02` | When the device fingerprint was last reset |
+| Locale set | `en-US, America/New_York` | Matches the market |
+| Last login | `2026-12-14` | Spot inactivity or unexpected sessions |
+| Status | `active` | `active`, `paused`, or `retired` |
+
+## Monday review, 25 minutes
+
+1. Open the cloud phone list and compare it to the ledger — one active profile per store, no extras.
+2. Scan the proxy column: every profile still exits from its market's region.
+3. Check for any profile whose fingerprint date is older than the store's last category change.
+4. Retire any profile tied to a flagged account; create a fresh one, then warm it up for two days.
+
+## When a store gets flagged
+
+Do not log in from your main phone to investigate. Open the ledger, pause the profile, issue a new device fingerprint and a clean IP, and let the new profile rest for a day before the first login. Inconsistent behaviour is what looks automated, not the pause itself.
+
+## Cost side
+
+Six second-hand phones cost me about $540 and lived in a drawer. Six cloud profiles cost less per month than one replacement handset, and a fresh profile takes two minutes instead of a SIM swap.
+
+---
+
+Ready to run your own ledger? Start at [duoplus.net/share/market](https://www.duoplus.net/share/market); for on-premise fleets see [duoplus.io](https://www.duoplus.io).
